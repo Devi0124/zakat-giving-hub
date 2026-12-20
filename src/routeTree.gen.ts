@@ -10,33 +10,110 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AdminRouteImport } from './routes/admin'
+import { Route as BayarRouteImport } from './routes/bayar'
+import { Route as RiwayatRouteImport } from './routes/riwayat'
+import { Route as AdminIndexRouteImport } from './routes/admin.index'
+import { Route as AdminMuzakkiRouteImport } from './routes/admin.muzakki'
+import { Route as AdminTransaksiRouteImport } from './routes/admin.transaksi'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AdminRoute = AdminRouteImport.update({
+  id: '/admin',
+  path: '/admin',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BayarRoute = BayarRouteImport.update({
+  id: '/bayar',
+  path: '/bayar',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RiwayatRoute = RiwayatRouteImport.update({
+  id: '/riwayat',
+  path: '/riwayat',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdminIndexRoute = AdminIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminMuzakkiRoute = AdminMuzakkiRouteImport.update({
+  id: '/muzakki',
+  path: '/muzakki',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminTransaksiRoute = AdminTransaksiRouteImport.update({
+  id: '/transaksi',
+  path: '/transaksi',
+  getParentRoute: () => AdminRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/admin': typeof AdminRouteWithChildren
+  '/bayar': typeof BayarRoute
+  '/riwayat': typeof RiwayatRoute
+  '/admin/muzakki': typeof AdminMuzakkiRoute
+  '/admin/transaksi': typeof AdminTransaksiRoute
+  '/admin/': typeof AdminIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/bayar': typeof BayarRoute
+  '/riwayat': typeof RiwayatRoute
+  '/admin/muzakki': typeof AdminMuzakkiRoute
+  '/admin/transaksi': typeof AdminTransaksiRoute
+  '/admin': typeof AdminIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/admin': typeof AdminRouteWithChildren
+  '/bayar': typeof BayarRoute
+  '/riwayat': typeof RiwayatRoute
+  '/admin/muzakki': typeof AdminMuzakkiRoute
+  '/admin/transaksi': typeof AdminTransaksiRoute
+  '/admin/': typeof AdminIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/admin'
+    | '/bayar'
+    | '/riwayat'
+    | '/admin/muzakki'
+    | '/admin/transaksi'
+    | '/admin/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/bayar'
+    | '/riwayat'
+    | '/admin/muzakki'
+    | '/admin/transaksi'
+    | '/admin'
+  id:
+    | '__root__'
+    | '/'
+    | '/admin'
+    | '/bayar'
+    | '/riwayat'
+    | '/admin/muzakki'
+    | '/admin/transaksi'
+    | '/admin/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AdminRoute: typeof AdminRouteWithChildren
+  BayarRoute: typeof BayarRoute
+  RiwayatRoute: typeof RiwayatRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +125,70 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/admin': {
+      id: '/admin'
+      path: '/admin'
+      fullPath: '/admin'
+      preLoaderRoute: typeof AdminRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/bayar': {
+      id: '/bayar'
+      path: '/bayar'
+      fullPath: '/bayar'
+      preLoaderRoute: typeof BayarRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/riwayat': {
+      id: '/riwayat'
+      path: '/riwayat'
+      fullPath: '/riwayat'
+      preLoaderRoute: typeof RiwayatRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admin/': {
+      id: '/admin/'
+      path: '/'
+      fullPath: '/admin/'
+      preLoaderRoute: typeof AdminIndexRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/muzakki': {
+      id: '/admin/muzakki'
+      path: '/muzakki'
+      fullPath: '/admin/muzakki'
+      preLoaderRoute: typeof AdminMuzakkiRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/transaksi': {
+      id: '/admin/transaksi'
+      path: '/transaksi'
+      fullPath: '/admin/transaksi'
+      preLoaderRoute: typeof AdminTransaksiRouteImport
+      parentRoute: typeof AdminRoute
+    }
   }
 }
 
+interface AdminRouteChildren {
+  AdminMuzakkiRoute: typeof AdminMuzakkiRoute
+  AdminTransaksiRoute: typeof AdminTransaksiRoute
+  AdminIndexRoute: typeof AdminIndexRoute
+}
+
+const AdminRouteChildren: AdminRouteChildren = {
+  AdminMuzakkiRoute: AdminMuzakkiRoute,
+  AdminTransaksiRoute: AdminTransaksiRoute,
+  AdminIndexRoute: AdminIndexRoute,
+}
+
+const AdminRouteWithChildren = AdminRoute._addFileChildren(AdminRouteChildren)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AdminRoute: AdminRouteWithChildren,
+  BayarRoute: BayarRoute,
+  RiwayatRoute: RiwayatRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

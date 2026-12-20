@@ -28,3 +28,8 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+- Data is mock-only: seed rows live in `src/lib/mock-data.ts` and are held in memory by the context in `src/lib/zakat-store.tsx`; there is no backend. Why: the user required mock data.
+- Zakat calculation rules live in `src/lib/zakat.ts` with tests in `src/test/zakat.test.ts`; pages never compute zakat themselves. Why: one tested source for money rules.
+- Payer pages wrap in `SiteLayout`; admin pages are children of `src/routes/admin.tsx`. Why: two separate shells for client and admin.
